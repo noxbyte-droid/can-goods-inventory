@@ -39,7 +39,6 @@ label{display:block;margin-top:13px;font-size:12px;font-weight:700;color:#506257
 .section{margin-top:16px;padding:21px}
 .section h3{margin:0 0 15px;font-size:15px;color:var(--forest);font-weight:800}
 .section>button{margin:5px 7px 7px 0}
-#scannerSection{max-width:850px}
 .camera-wrap{position:relative;background:#07130d;border-radius:13px;overflow:hidden;margin-top:12px;display:none}
 #camera{width:100%;max-height:430px;display:block;object-fit:cover}
 .scan-frame{position:absolute;left:12%;right:12%;top:25%;bottom:25%;border:2px solid #7bd49b;border-radius:12px}
@@ -64,8 +63,10 @@ label{display:block;margin-top:13px;font-size:12px;font-weight:700;color:#506257
 .product-buttons{display:flex;flex-wrap:wrap;gap:5px}.product-buttons button{font-size:11px;padding:9px 11px}
 .history-row,.staff-monitor-row{border:1px solid var(--line);border-radius:11px;padding:14px;margin-top:10px;background:#fff;font-size:12px;line-height:1.7}
 .history-in{color:#247449;font-weight:800}.history-out{color:#bd4d48;font-weight:800}
-.modal{position:fixed;inset:0;background:#0d2118a8;display:none;align-items:center;justify-content:center;padding:15px;z-index:1000}
-.modal-box{background:#fff;width:100%;max-width:540px;max-height:90vh;overflow:auto;border-radius:16px;padding:23px;box-shadow:0 20px 60px #0003}
+.modal{position:fixed;inset:0;background:#0d2118a8;display:none;align-items:flex-start;justify-content:center;padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));z-index:1000;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal-box{background:#fff;width:100%;max-width:540px;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:16px;padding:23px;box-shadow:0 20px 60px #0003}
+.modal-box select{display:block;width:100%;min-height:44px;max-width:100%;appearance:auto;-webkit-appearance:menulist;touch-action:pan-y;position:relative;z-index:2}
+@media(max-width:650px){.modal{align-items:flex-start}.modal-box{max-height:calc(100dvh - 24px);padding:17px}}
 .modal-box h2{color:var(--forest);font-size:19px;margin:0 0 12px}
 .empty,.loading{text-align:center;color:#89968e;padding:25px;font-size:12px}
 .report-summary{background:#f0f7f2;border:1px solid #e0eee3;border-radius:10px;padding:14px;margin-top:15px;line-height:1.8;font-size:12px}
@@ -155,6 +156,16 @@ label{display:block;margin-top:13px;font-size:12px;font-weight:700;color:#506257
 .sales-disclaimer{font-size:10px;line-height:1.6;color:#8a968c;margin-top:17px}
 @media(max-width:900px){.sales-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.sales-kpi{padding:12px}.sales-kpi strong{font-size:19px}.sales-chart-row{grid-template-columns:55px minmax(0,1fr) 92px;gap:6px;font-size:9px}.sales-panel{padding:14px}}
+
+/* Simplified dashboard and module filters */
+.dashboard-actions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.dashboard-action{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;min-height:180px;padding:25px;border-radius:16px;border:1px solid #e0ece3;box-shadow:var(--shadow);margin:0;cursor:default;user-select:none}
+.dashboard-action span{font-size:34px}.dashboard-action strong{font-size:19px;letter-spacing:.6px}.dashboard-action small{font-size:11px;font-weight:500;opacity:.8}.dashboard-action .dashboard-count{font-size:34px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}.dashboard-action small{margin-top:2px}.stock-in-action{background:#eaf6ee!important;color:#176b45!important}.stock-out-action{background:#fff0ef!important;color:#b94e48!important}
+.product-scan-panel{background:#f8fbf8;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.product-scan-panel strong{display:block;color:var(--forest);margin-bottom:8px}.scan-search-row{display:flex;gap:8px;align-items:center}.scan-search-row input{flex:1;min-width:0}.scan-search-row button{flex:0 0 auto}
+.product-filter-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:9px;margin:13px 0}.product-filter-grid input,.product-filter-grid select{margin-top:0}
+.history-filter-bar{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.history-filter{background:#eef5ef!important;color:#286b46!important;border:1px solid #dce9df!important;margin:0!important}.history-filter.active{background:#176b45!important;color:white!important}
+@media(max-width:650px){.dashboard-actions-grid{gap:10px}.dashboard-action{min-height:140px;padding:16px!important}.dashboard-action strong{font-size:15px}.product-filter-grid{grid-template-columns:1fr 1fr}.scan-search-row{flex-wrap:wrap}.scan-search-row input{flex-basis:100%}}
+
 </style>
 </head>
 <body>
@@ -176,7 +187,6 @@ label{display:block;margin-top:13px;font-size:12px;font-weight:700;color:#506257
 
 <div class="main-nav" id="mainNav">
 <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')">🏠 Dashboard</button>
-<button class="nav-btn" data-page="scanner" onclick="showPage('scanner')">📷 Scanner</button>
 <button class="nav-btn" data-page="products" onclick="showPage('products')">📦 Products</button>
 <button class="nav-btn" data-page="history" onclick="showPage('history')">📋 History</button>
 <button class="nav-btn" data-page="reports" onclick="showPage('reports')">📊 Reports</button>
@@ -185,53 +195,30 @@ label{display:block;margin-top:13px;font-size:12px;font-weight:700;color:#506257
 
 <div class="container">
 <div id="dashboardPage" class="page-section">
-<div class="page-title">🏠 Dashboard</div><p class="page-subtitle">Inventory overview and quick status.</p>
-<div class="cards">
-<div class="card stat-card"><div class="stat-top"><span class="stat-label">TOTAL PRODUCTS</span><span class="stat-icon">▣</span></div><h2 id="productsCount">0</h2><p>Registered canned goods</p></div>
-<div class="card stat-card"><div class="stat-top"><span class="stat-label">TOTAL STOCK</span><span class="stat-icon mint-icon">▤</span></div><h2 id="stockCount">0</h2><p>Available units across products</p></div>
-<div class="card stat-card"><div class="stat-top"><span class="stat-label">LOW STOCK</span><span class="stat-icon amber-icon">⚑</span></div><h2 id="lowStockCount">0</h2><p>Items that need replenishment</p></div>
-<div class="card stat-card"><div class="stat-top"><span class="stat-label">OUT OF STOCK</span><span class="stat-icon red-icon">!</span></div><h2 id="outStockCount">0</h2><p>Items currently unavailable</p></div>
-</div>
-<div class="sales-kpi-grid">
-<div class="sales-kpi"><div class="sales-kpi-label">EST. INVENTORY VALUE</div><strong id="inventoryValue">₱0.00</strong><small>Current stock × current product price</small></div>
-<div class="sales-kpi"><div class="sales-kpi-label">EST. SALES (LOADED HISTORY)</div><strong id="estimatedSales">₱0.00</strong><small>Stock out × current product price</small></div>
-<div class="sales-kpi"><div class="sales-kpi-label">UNITS SOLD (LOADED HISTORY)</div><strong id="unitsSold">0</strong><small>Sum of STOCK OUT quantities</small></div>
-<div class="sales-kpi"><div class="sales-kpi-label">SALES TRANSACTIONS</div><strong id="salesTransactions">0</strong><small>STOCK OUT records loaded</small></div>
-</div>
-<div class="section sales-panel">
-<div class="panel-heading"><div><h3>📈 Sales monitoring</h3><p>Monthly STOCK OUT activity from loaded stock history</p></div><span class="panel-tag">ESTIMATED</span></div>
-<div id="salesChart" class="sales-chart"><div class="empty">Loading stock history...</div></div>
-<div class="sales-disclaimer">Historical sales values use current product prices, not prices recorded at the time of sale. Only the latest 100 stock history records are included. Unmatched products are excluded from estimated sales value.</div>
+<div class="page-title">🏠 Dashboard</div><p class="page-subtitle">Quick inventory actions.</p>
+<div class="dashboard-actions-grid">
+  <div class="dashboard-action stock-in-action" aria-live="polite">
+    <span>📥</span><strong>STOCK IN</strong>
+    <b class="dashboard-count" id="dashboardStockInCount">0</b>
+    <small>Transactions recorded</small>
+  </div>
+  <div class="dashboard-action stock-out-action" aria-live="polite">
+    <span>📤</span><strong>STOCK OUT</strong>
+    <b class="dashboard-count" id="dashboardStockOutCount">0</b>
+    <small>Transactions recorded</small>
+  </div>
 </div>
 <div class="dashboard-grid">
-  <div class="section dashboard-panel">
-    <div class="panel-heading"><div><h3>📦 Inventory by category</h3><p>Product count grouped by category</p></div><span class="panel-tag">LIVE DATA</span></div>
-    <div id="categoryBreakdown" class="category-breakdown"><div class="empty">Loading inventory data...</div></div>
-  </div>
-  <div class="section dashboard-panel">
-    <div class="panel-heading"><div><h3>⚠️ Stock attention</h3><p>Low-stock and unavailable products</p></div><span id="attentionCount" class="panel-tag warning-tag">0 ITEMS</span></div>
-    <div id="stockAttention" class="attention-list"><div class="empty">Loading stock status...</div></div>
-    <button class="dashboard-link" onclick="showPage('products')">View product list →</button>
-  </div>
+ <section class="section dashboard-panel">
+  <div class="panel-heading"><div><h3>📦 Inventory by category</h3><p>Product count grouped by category</p></div><span class="panel-tag">LIVE DATA</span></div>
+  <div class="category-breakdown" id="dashboardCategoryBreakdown"><div class="empty">Loading inventory...</div></div>
+ </section>
+ <section class="section dashboard-panel">
+  <div class="panel-heading"><div><h3>⚠️ Stock attention</h3><p>Low-stock and unavailable products</p></div><span class="panel-tag warning-tag" id="dashboardAttentionCount">0 ITEMS</span></div>
+  <div class="attention-list" id="dashboardAttentionList"><div class="empty">Loading stock status...</div></div>
+  <button class="dashboard-link" onclick="showPage('products')">View product list →</button>
+ </section>
 </div>
-<div class="section dashboard-quick">
-  <div><span class="quick-kicker">QUICK ACTIONS</span><h3>Manage your inventory</h3><p>Jump directly to the tools you use most.</p></div>
-  <div class="quick-actions">
-    <button onclick="showPage('scanner')">▦ Open scanner</button>
-    <button onclick="showPage('products')">▣ View products</button>
-    <button onclick="showPage('history')">◷ Stock history</button>
-    <button onclick="showPage('reports')">▤ Generate report</button>
-  </div>
-</div>
-<div class="dashboard-updated" id="dashboardUpdated">Inventory data updates when products are refreshed.</div>
-</div>
-
-<div id="scannerSection" class="section page-section page-hidden">
-<h3>📷 Barcode Scanner</h3>
-<div id="cameraWrap" class="camera-wrap"><video id="camera" autoplay muted playsinline></video><div class="scan-frame"></div><div class="scan-line"></div><div class="camera-msg">Place barcode inside the green box</div></div>
-<div id="cameraStatus" class="camera-status">Camera is stopped.</div>
-<button class="yellow" onclick="startScanner()">📷 START SCANNER</button><button id="stopButton" class="red" onclick="stopScanner()" style="display:none">⛔ STOP CAMERA</button>
-<label>Barcode</label><input id="barcode" inputmode="numeric" placeholder="Scan or enter barcode"><button onclick="searchBarcode()">🔍 SEARCH BARCODE</button><div id="result"></div>
 </div>
 
 <div id="productManagementSection" class="section page-section page-hidden">
@@ -239,20 +226,34 @@ label{display:block;margin-top:13px;font-size:12px;font-weight:700;color:#506257
 </div>
 
 <div id="productListSection" class="section page-section page-hidden">
-<h3>📋 Product List</h3><input id="productSearch" placeholder="🔎 Search product, brand or barcode" oninput="filterProducts()"><div id="productList"><div class="loading">Loading products...</div></div>
+<h3>📋 Product List</h3>
+<div class="product-scan-panel">
+ <strong>📷 Scan or search barcode</strong>
+ <div id="cameraWrap" class="camera-wrap"><video id="camera" autoplay muted playsinline></video><div class="scan-frame"></div><div class="scan-line"></div><div class="camera-msg">Place barcode inside the green box</div></div>
+ <div id="cameraStatus" class="camera-status">Camera is stopped.</div>
+ <button class="yellow" onclick="startScanner()">📷 START SCANNER</button><button id="stopButton" class="red" onclick="stopScanner()" style="display:none">⛔ STOP CAMERA</button>
+ <div class="scan-search-row"><input id="barcode" inputmode="numeric" placeholder="Scan barcode or enter barcode, then press Enter" onkeydown="if(event.key==='Enter'){event.preventDefault();searchBarcode();}"></div><div id="result"></div>
+</div>
+<div class="product-filter-grid">
+ <select id="productCategoryFilter" onchange="filterProducts()"><option value="">All categories</option><option>Sardines</option><option>Tuna</option><option>Corned Beef</option><option>Meat Loaf</option><option>Luncheon Meat</option><option>Canned Chicken</option><option>Canned Pork</option><option>Canned Vegetables</option><option>Canned Fruits</option><option>Beans</option><option>Other Canned Goods</option></select>
+ <select id="productUnitFilter" onchange="filterProducts()"><option value="">All units</option><option value="BOX">BOX</option><option value="PCS">PCS</option><option value="Can">Can (legacy)</option></select>
+ <select id="productStatusFilter" onchange="filterProducts()"><option value="">All stock status</option><option value="IN STOCK">In stock</option><option value="LOW STOCK">Low stock</option><option value="OUT OF STOCK">Out of stock</option></select>
+</div>
+<div id="productList"><div class="loading">Loading products...</div></div>
 </div>
 
 <div id="historySection" class="section page-section page-hidden">
-<h3>📋 Stock History</h3><button class="blue" onclick="loadHistory()">🔄 REFRESH HISTORY</button><div id="historyList"><div class="loading">Loading stock history...</div></div>
+<h3>📋 Stock History</h3>
+<div class="history-filter-bar"><button class="history-filter active" data-history-filter="ALL" onclick="setHistoryFilter('ALL')">ALL</button><button class="history-filter" data-history-filter="STOCK IN" onclick="setHistoryFilter('STOCK IN')">📥 STOCK IN</button><button class="history-filter" data-history-filter="STOCK OUT" onclick="setHistoryFilter('STOCK OUT')">📤 STOCK OUT</button><button class="blue" onclick="loadHistory()">🔄 REFRESH</button></div>
+<div id="historyList"><div class="loading">Loading stock history...</div></div>
 </div>
 
 <div id="reportsSection" class="section page-section page-hidden">
 <h3>📊 Reports & Export</h3>
 <label>Report Type</label><select id="reportType" onchange="generateReport()"><option value="inventory">📦 Inventory Report</option><option value="history">🧾 Stock Movement Report</option></select>
-<label>Search Report</label><input id="reportSearch" placeholder="🔎 Search product, barcode or brand" oninput="generateReport()">
 <div id="dateFilters"><label>From Date</label><input id="reportFromDate" type="date" onchange="generateReport()"><label>To Date</label><input id="reportToDate" type="date" onchange="generateReport()"></div>
-<button class="blue" onclick="generateReport()">🔄 GENERATE REPORT</button><button onclick="printReport()">🖨️ PRINT REPORT</button><button class="yellow" onclick="exportReportCSV()">📥 EXPORT CSV</button>
-<div id="reportSummary"></div><div id="reportResult"><div class="loading">Generate a report to display results.</div></div>
+<button onclick="printReport()">🖨️ PRINT REPORT</button>
+<div id="reportSummary"></div><div id="reportResult"><div class="loading">Preparing report...</div></div>
 </div>
 
 <div id="adminPage" class="page-section page-hidden">
@@ -279,7 +280,7 @@ label{display:block;margin-top:13px;font-size:12px;font-weight:700;color:#506257
 <label>Barcode *</label><input id="formBarcode" inputmode="numeric" placeholder="Barcode number">
 <label>Product Name *</label><input id="formProductName" placeholder="Example: Mega Sardines">
 <label>Brand</label><input id="formBrand" placeholder="Example: Mega">
-<label>Category *</label><select id="formCategory">
+<label>Category *</label><select id="formCategory" required>
 <option value="">Select canned-goods category</option>
 <option>Sardines</option>
 <option>Tuna</option>
@@ -293,7 +294,7 @@ label{display:block;margin-top:13px;font-size:12px;font-weight:700;color:#506257
 <option>Beans</option>
 <option>Other Canned Goods</option>
 </select>
-<label>Unit *</label><input id="formUnit" value="Can" readonly>
+<label>Unit *</label><select id="formUnit" required><option value="PCS" selected>PCS</option><option value="BOX">BOX</option></select>
 <label>Stock</label><input id="formStock" type="number" min="0" value="0">
 <label>Minimum Stock</label><input id="formMinimumStock" type="number" min="0" value="5">
 <label>Price</label><input id="formPrice" type="number" min="0" step="0.01" value="0">
@@ -388,11 +389,11 @@ await loadProducts();await loadHistory();if(currentRole==="ADMIN"){await loadRol
 }
 
 function showPage(page){
-const pages={dashboard:["dashboardPage"],scanner:["scannerSection"],products:["productManagementSection","productListSection"],history:["historySection"],reports:["reportsSection"],admin:["adminPage"]};
+const pages={dashboard:["dashboardPage"],products:["productManagementSection","productListSection"],history:["historySection"],reports:["reportsSection"],admin:["adminPage"]};
 document.querySelectorAll(".page-section").forEach(el=>el.classList.add("page-hidden"));
 (pages[page]||pages.dashboard).forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove("page-hidden");});
 document.querySelectorAll(".nav-btn[data-page]").forEach(btn=>btn.classList.toggle("active",btn.dataset.page===page));
-if(page==="scanner"){document.getElementById("barcode")?.focus();}
+if(page!=="products")stopScanner();else filterProducts();
 if(page==="history")loadHistory();
 if(page==="reports")generateReport();
 if(page==="admin"&&currentRole==="ADMIN")loadStaffMonitoring();
@@ -431,34 +432,27 @@ if(error){list.innerHTML='<div class="error">❌ '+escapeHTML(error.message)+'</
 productsData=data||[];updateDashboard();updateSalesAnalytics();displayProducts(productsData);if(!salesHistoryLoaded)loadSalesHistory();
 }
 function updateDashboard(){
-let total=0,low=0,out=0;
-productsData.forEach(p=>{let s=Number(p.stock||0),m=Number(p.minimum_stock||0);total+=s;if(s===0)out++;else if(s<=m)low++;});
-document.getElementById("productsCount").textContent=productsData.length;
-document.getElementById("stockCount").textContent=total;
-document.getElementById("lowStockCount").textContent=low;
-document.getElementById("outStockCount").textContent=out;
+ const stockInCount=historyData.filter(h=>String(h.action||"").trim().toUpperCase()==="STOCK IN").length;
+ const stockOutCount=historyData.filter(h=>String(h.action||"").trim().toUpperCase()==="STOCK OUT").length;
+ const inEl=document.getElementById("dashboardStockInCount");
+ const outEl=document.getElementById("dashboardStockOutCount");
+ if(inEl)inEl.textContent=stockInCount.toLocaleString();
+ if(outEl)outEl.textContent=stockOutCount.toLocaleString();
+ const categoryEl=document.getElementById("dashboardCategoryBreakdown");
+ const attentionEl=document.getElementById("dashboardAttentionList");
+ const attentionCount=document.getElementById("dashboardAttentionCount");
+ if(categoryEl){
+  const groups={};(productsData||[]).forEach(p=>{const name=String(p.category||"Uncategorized");groups[name]=(groups[name]||0)+1;});
+  const entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...entries.map(x=>x[1]));
+  categoryEl.innerHTML=entries.length?entries.map(([name,count])=>'<div class="category-row"><span>'+escapeHTML(name)+'</span><div class="category-track"><div class="category-fill" style="width:'+Math.max(3,count/max*100)+'%"></div></div><strong class="category-count">'+count+'</strong></div>').join(''):'<div class="empty">No products available.</div>';
+ }
+ if(attentionEl){
+  const flagged=(productsData||[]).filter(p=>Number(p.stock||0)<=Number(p.minimum_stock||0));
+  if(attentionCount)attentionCount.textContent=flagged.length+' ITEMS';
+  attentionEl.innerHTML=flagged.length?flagged.map(p=>{const out=Number(p.stock||0)===0;return '<div class="attention-row"><span class="attention-mark '+(out?'empty-stock':'')+'">'+(out?'!':'↓')+'</span><div class="attention-copy"><strong>'+escapeHTML(p.product_name||'-')+'</strong><small>Barcode: '+escapeHTML(p.barcode||'-')+' · Stock: '+Number(p.stock||0)+' '+escapeHTML(p.unit||'')+'</small></div><span class="attention-status '+(out?'out':'')+'">'+(out?'OUT OF STOCK':'LOW STOCK')+'</span></div>';}).join(''):'<div class="empty">All products have sufficient stock.</div>';
+ }
+}
 
-const categories={};
-productsData.forEach(p=>{const name=(p.category||"Uncategorized").trim()||"Uncategorized";categories[name]=(categories[name]||0)+1;});
-const categoryBox=document.getElementById("categoryBreakdown");
-if(categoryBox){
- const sorted=Object.entries(categories).sort((a,b)=>b[1]-a[1]);
- const max=Math.max(1,...sorted.map(x=>x[1]));
- categoryBox.innerHTML=sorted.length?sorted.map(([name,count])=>'<div class="category-row"><span>'+escapeHTML(name)+'</span><div class="category-track"><div class="category-fill" style="width:'+Math.max(4,Math.round(count/max*100))+'%"></div></div><strong class="category-count">'+count+'</strong></div>').join(''):'<div class="empty">No products have been added yet.</div>';
-}
-const attention=productsData.filter(p=>Number(p.stock||0)===0||Number(p.stock||0)<=Number(p.minimum_stock||0)).sort((a,b)=>Number(a.stock||0)-Number(b.stock||0));
-const attentionBox=document.getElementById("stockAttention");
-const attentionCount=document.getElementById("attentionCount");
-if(attentionCount)attentionCount.textContent=attention.length+' ITEMS';
-if(attentionBox){
- attentionBox.innerHTML=attention.length?attention.slice(0,5).map(p=>{
-  const isOut=Number(p.stock||0)===0;
-  return '<div class="attention-row"><span class="attention-mark '+(isOut?'empty-stock':'')+'">'+(isOut?'!':'↓')+'</span><div class="attention-copy"><strong>'+escapeHTML(p.product_name||'Unnamed product')+'</strong><small>Barcode: '+escapeHTML(p.barcode||'—')+' · Stock: '+Number(p.stock||0)+' '+escapeHTML(p.unit||'units')+'</small></div><span class="attention-status '+(isOut?'out':'')+'">'+(isOut?'OUT OF STOCK':'LOW STOCK')+'</span></div>';
- }).join(''):'<div class="empty">✓ All products are above their minimum stock level.</div>';
-}
-const updated=document.getElementById("dashboardUpdated");
-if(updated)updated.textContent='Last refreshed: '+new Date().toLocaleString();
-}
 function getStatus(p){let s=Number(p.stock||0),m=Number(p.minimum_stock||0);if(s===0)return{text:"🔴 OUT OF STOCK",class:"status-out"};if(s<=m)return{text:"🟡 LOW STOCK",class:"status-low"};return{text:"🟢 IN STOCK",class:"status-in"};}
 
 function productButtons(p){
@@ -499,7 +493,17 @@ const barcode=document.getElementById("barcode").value.trim();
 if(barcode)searchBarcode();
 }
 
-function filterProducts(){const q=document.getElementById("productSearch").value.toLowerCase().trim();displayProducts(!q?productsData:productsData.filter(p=>[p.barcode,p.product_name,p.brand,p.category].some(v=>String(v||"").toLowerCase().includes(q))));}
+function filterProducts(){
+const category=document.getElementById("productCategoryFilter")?.value||"";
+const unit=document.getElementById("productUnitFilter")?.value||"";
+const status=document.getElementById("productStatusFilter")?.value||"";
+const rows=productsData.filter(p=>{
+ const matchesCategory=!category||String(p.category||"")===category;
+ const matchesUnit=!unit||String(p.unit||"")===unit;
+ const matchesStatus=!status||(status==="OUT OF STOCK"?Number(p.stock||0)===0:status==="LOW STOCK"?Number(p.stock||0)>0&&Number(p.stock||0)<=Number(p.minimum_stock||0):Number(p.stock||0)>Number(p.minimum_stock||0));
+ return matchesCategory&&matchesUnit&&matchesStatus;
+});displayProducts(rows);
+}
 
 async function startScanner(){
 if(scannerRunning)return;const video=document.getElementById("camera"),wrap=document.getElementById("cameraWrap"),stop=document.getElementById("stopButton"),status=document.getElementById("cameraStatus"),result=document.getElementById("result");result.style.display="block";result.innerHTML="📷 Requesting camera permission...";status.textContent="📷 Starting camera...";scanLocked=false;
@@ -569,7 +573,7 @@ imageUploadBusy=false;
 }
 }
 
-function openAddModal(){if(currentRole!=="ADMIN")return alert("ADMIN only.");document.getElementById("modalTitle").textContent="➕ Add Product";["editProductId","formBarcode","formProductName","formBrand","formCategory","formImage"].forEach(id=>document.getElementById(id).value="");document.getElementById("formUnit").value="Can";document.getElementById("formStock").value=0;document.getElementById("formMinimumStock").value=5;document.getElementById("formPrice").value=0;resetImageUpload();document.getElementById("productModal").style.display="flex";}
+function openAddModal(){if(currentRole!=="ADMIN")return alert("ADMIN only.");document.getElementById("modalTitle").textContent="➕ Add Product";["editProductId","formBarcode","formProductName","formBrand","formCategory","formImage"].forEach(id=>document.getElementById(id).value="");document.getElementById("formUnit").value="PCS";document.getElementById("formStock").value=0;document.getElementById("formMinimumStock").value=5;document.getElementById("formPrice").value=0;resetImageUpload();document.getElementById("productModal").style.display="flex";}
 function closeModal(){document.getElementById("productModal").style.display="none";}
 async function saveProduct(){
 if(currentRole!=="ADMIN")return alert("ADMIN only.");
@@ -581,7 +585,7 @@ barcode:document.getElementById("formBarcode").value.trim(),
 product_name:document.getElementById("formProductName").value.trim(),
 brand:document.getElementById("formBrand").value.trim(),
 category:document.getElementById("formCategory").value.trim(),
-unit:"Can",
+unit:document.getElementById("formUnit").value,
 stock:Number(document.getElementById("formStock").value||0),
 minimum_stock:Number(document.getElementById("formMinimumStock").value||0),
 price:Number(document.getElementById("formPrice").value||0),
@@ -591,7 +595,7 @@ image:document.getElementById("formImage").value.trim()
 const allowedCategories=["Sardines","Tuna","Corned Beef","Meat Loaf","Luncheon Meat","Canned Chicken","Canned Pork","Canned Vegetables","Canned Fruits","Beans","Other Canned Goods"];
 const blockedTerms=["bottle","bottled","bote","jar","jared","sachet","pouch","plastic bottle","box","epoxy","calamansi juice bottle"];
 
-if(!product.barcode||!product.product_name||!product.category)return alert("Please enter Barcode, Product Name and select a canned-goods Category.");
+if(!product.barcode||!product.product_name||!product.category||!product.unit)return alert("Please enter Barcode, Product Name, Category and Unit.");
 if(!allowedCategories.includes(product.category))return alert("❌ Canned Goods only. Please select a valid canned-goods category.");
 
 const productText=(product.product_name+" "+product.brand+" "+product.category).toLowerCase();
@@ -627,7 +631,7 @@ document.getElementById("formBarcode").value=p.barcode||"";
 document.getElementById("formProductName").value=p.product_name||"";
 document.getElementById("formBrand").value=p.brand||"";
 document.getElementById("formCategory").value=p.category||"";
-document.getElementById("formUnit").value="Can";
+document.getElementById("formUnit").value=(p.unit==="BOX"||p.unit==="PCS")?p.unit:"PCS";
 document.getElementById("formStock").value=p.stock||0;
 document.getElementById("formMinimumStock").value=p.minimum_stock||0;
 document.getElementById("formPrice").value=p.price||0;
@@ -653,22 +657,30 @@ const id=Number(document.getElementById("stockProductId").value),quantity=Number
 const action=stockAction==="in"?"STOCK IN":"STOCK OUT";const {data,error}=await supabaseClient.rpc("adjust_stock",{p_product_id:id,p_action:action,p_quantity:quantity});
 if(error)return alert("❌ Stock update failed:\n\n"+error.message);
 alert("✅ Stock updated!\n\nProduct: "+(data.product_name||"")+"\\nAction: "+action+"\\nQuantity: "+quantity+"\\nNew stock: "+data.stock_after);
-closeStockModal();await loadProducts();await loadHistory();const barcode=document.getElementById("barcode").value.trim();if(barcode)searchBarcode();
+closeStockModal();dashboardStockAction="";await loadProducts();await loadHistory();const barcode=document.getElementById("barcode").value.trim();if(barcode)searchBarcode();
 }
 
+let activeHistoryFilter="ALL";
+function setHistoryFilter(filter){activeHistoryFilter=filter;document.querySelectorAll("[data-history-filter]").forEach(b=>b.classList.toggle("active",b.dataset.historyFilter===filter));renderHistory();}
 async function loadHistory(){
-const list=document.getElementById("historyList");list.innerHTML='<div class="loading">Loading stock history...</div>';const {data,error}=await supabaseClient.from("stock_history").select("*").order("created_at",{ascending:false}).limit(100);if(error){list.innerHTML='<div class="error">❌ History error<br><br>'+escapeHTML(error.message)+'</div>';return;}historyData=data||[];updateSalesAnalytics();if(!historyData.length){list.innerHTML='<div class="empty">📋 No stock transactions yet.</div>';return;}list.innerHTML="";historyData.forEach(h=>{const div=document.createElement("div"),date=h.created_at?new Date(h.created_at).toLocaleString():"-",isIn=h.action==="STOCK IN";div.className="history-row";div.innerHTML='<strong>'+escapeHTML(h.product_name||"-")+'</strong><br><small>'+escapeHTML(date)+'</small><br><br><span class="'+(isIn?"history-in":"history-out")+'">'+(isIn?"📥 STOCK IN":"📤 STOCK OUT")+'</span><br><strong>Barcode:</strong> '+escapeHTML(h.barcode||"-")+'<br><strong>Quantity:</strong> '+Number(h.quantity||0)+'<br><strong>Stock Before:</strong> '+Number(h.stock_before||0)+'<br><strong>Stock After:</strong> '+Number(h.stock_after||0)+'<br><strong>User:</strong> '+escapeHTML(h.user_email||"-");list.appendChild(div);});}
+ const list=document.getElementById("historyList");list.innerHTML='<div class="loading">Loading stock history...</div>';
+ const {data,error}=await supabaseClient.from("stock_history").select("*").order("created_at",{ascending:false}).limit(100);
+ if(error){list.innerHTML='<div class="error">❌ History error<br><br>'+escapeHTML(error.message)+'</div>';return;}
+ historyData=data||[];updateDashboard();updateSalesAnalytics();renderHistory();
+}
+function renderHistory(){
+ const list=document.getElementById("historyList");if(!list)return;
+ const rows=historyData.filter(h=>activeHistoryFilter==="ALL"||String(h.action||"").toUpperCase()===activeHistoryFilter);
+ if(!rows.length){list.innerHTML='<div class="empty">📋 No '+(activeHistoryFilter==="ALL"?'stock transactions':activeHistoryFilter.toLowerCase()+' records')+' found.</div>';return;}
+ list.innerHTML="";rows.forEach(h=>{const div=document.createElement("div"),date=h.created_at?new Date(h.created_at).toLocaleString():"-",isIn=String(h.action||"").toUpperCase()==="STOCK IN";div.className="history-row";div.innerHTML='<strong>'+escapeHTML(h.product_name||"-")+'</strong><br><small>'+escapeHTML(date)+'</small><br><br><span class="'+(isIn?"history-in":"history-out")+'">'+(isIn?"📥 STOCK IN":"📤 STOCK OUT")+'</span><br><strong>Barcode:</strong> '+escapeHTML(h.barcode||"-")+'<br><strong>Quantity:</strong> '+Number(h.quantity||0)+' '+escapeHTML(h.unit||"")+'<br><strong>Stock Before:</strong> '+Number(h.stock_before||0)+'<br><strong>Stock After:</strong> '+Number(h.stock_after||0)+'<br><strong>User:</strong> '+escapeHTML(h.user_email||"-");list.appendChild(div);});
+}
 
-function getReportSearch(){return document.getElementById("reportSearch").value.toLowerCase().trim();}
 function isDateInRange(dateString,from,to){if(!dateString)return false;const day=new Date(dateString).toISOString().substring(0,10);return !((from&&day<from)||(to&&day>to));}
-function generateReport(){const type=document.getElementById("reportType").value,search=getReportSearch(),from=document.getElementById("reportFromDate").value,to=document.getElementById("reportToDate").value;if(from&&to&&from>to){document.getElementById("reportSummary").innerHTML='<div class="error">⚠️ From Date cannot be later than To Date.</div>';document.getElementById("reportResult").innerHTML="";return;}type==="inventory"?generateInventoryReport(search):generateHistoryReport(search,from,to);}
-function generateInventoryReport(search){let rows=productsData.filter(p=>!search||[p.product_name,p.barcode,p.brand,p.category].some(v=>String(v||"").toLowerCase().includes(search))),total=0,low=0,out=0;rows.forEach(p=>{let s=Number(p.stock||0),m=Number(p.minimum_stock||0);total+=s;if(s===0)out++;else if(s<=m)low++;});document.getElementById("reportSummary").innerHTML='<div class="report-summary"><strong>📦 INVENTORY SUMMARY</strong><br>Products: '+rows.length+'<br>Total Stock: '+total+'<br>Low Stock: '+low+'<br>Out of Stock: '+out+'</div>';if(!rows.length){document.getElementById("reportResult").innerHTML='<div class="report-empty">📦 No products found.</div>';return;}let html='<div class="report-title">📦 Inventory Report</div><div class="report-note">Generated: '+new Date().toLocaleString()+'</div><div class="report-table-wrap"><table class="report-table"><thead><tr><th>#</th><th>Product</th><th>Barcode</th><th>Brand</th><th>Category</th><th>Unit</th><th>Stock</th><th>Minimum</th><th>Price</th><th>Status</th></tr></thead><tbody>';rows.forEach((p,i)=>{let s=getStatus(p);html+='<tr><td>'+(i+1)+'</td><td>'+escapeHTML(p.product_name||"-")+'</td><td>'+escapeHTML(p.barcode||"-")+'</td><td>'+escapeHTML(p.brand||"-")+'</td><td>'+escapeHTML(p.category||"-")+'</td><td>'+escapeHTML(p.unit||"-")+'</td><td>'+Number(p.stock||0)+'</td><td>'+Number(p.minimum_stock||0)+'</td><td>₱'+Number(p.price||0).toFixed(2)+'</td><td>'+escapeHTML(s.text)+'</td></tr>';});html+='</tbody></table></div>';document.getElementById("reportResult").innerHTML=html;}
+function generateReport(){const type=document.getElementById("reportType").value,from=document.getElementById("reportFromDate").value,to=document.getElementById("reportToDate").value;if(from&&to&&from>to){document.getElementById("reportSummary").innerHTML='<div class="error">⚠️ From Date cannot be later than To Date.</div>';document.getElementById("reportResult").innerHTML="";return;}type==="inventory"?generateInventoryReport():generateHistoryReport("",from,to);}
+function generateInventoryReport(){let rows=productsData.slice(),total=0,low=0,out=0;rows.forEach(p=>{let s=Number(p.stock||0),m=Number(p.minimum_stock||0);total+=s;if(s===0)out++;else if(s<=m)low++;});document.getElementById("reportSummary").innerHTML='<div class="report-summary"><strong>📦 INVENTORY SUMMARY</strong><br>Products: '+rows.length+'<br>Total Stock: '+total+'<br>Low Stock: '+low+'<br>Out of Stock: '+out+'</div>';if(!rows.length){document.getElementById("reportResult").innerHTML='<div class="report-empty">📦 No products found.</div>';return;}let html='<div class="report-title">📦 Inventory Report</div><div class="report-note">Generated: '+new Date().toLocaleString()+'</div><div class="report-table-wrap"><table class="report-table"><thead><tr><th>#</th><th>Product</th><th>Barcode</th><th>Brand</th><th>Category</th><th>Unit</th><th>Stock</th><th>Minimum</th><th>Price</th><th>Status</th></tr></thead><tbody>';rows.forEach((p,i)=>{let s=getStatus(p);html+='<tr><td>'+(i+1)+'</td><td>'+escapeHTML(p.product_name||"-")+'</td><td>'+escapeHTML(p.barcode||"-")+'</td><td>'+escapeHTML(p.brand||"-")+'</td><td>'+escapeHTML(p.category||"-")+'</td><td>'+escapeHTML(p.unit||"-")+'</td><td>'+Number(p.stock||0)+'</td><td>'+Number(p.minimum_stock||0)+'</td><td>₱'+Number(p.price||0).toFixed(2)+'</td><td>'+escapeHTML(s.text)+'</td></tr>';});html+='</tbody></table></div>';document.getElementById("reportResult").innerHTML=html;}
 function generateHistoryReport(search,from,to){let rows=historyData.filter(h=>isDateInRange(h.created_at,from,to)&&(!search||[h.product_name,h.barcode,h.user_email,h.action].some(v=>String(v||"").toLowerCase().includes(search)))),tin=0,tout=0;rows.forEach(h=>{let q=Number(h.quantity||0);if(h.action==="STOCK IN")tin+=q;else tout+=q;});document.getElementById("reportSummary").innerHTML='<div class="report-summary"><strong>🧾 STOCK MOVEMENT SUMMARY</strong><br>Transactions: '+rows.length+'<br>Total Stock In: '+tin+'<br>Total Stock Out: '+tout+'</div>';if(!rows.length){document.getElementById("reportResult").innerHTML='<div class="report-empty">🧾 No stock movement found.</div>';return;}let html='<div class="report-title">🧾 Stock Movement Report</div><div class="report-note">Generated: '+new Date().toLocaleString()+'</div><div class="report-table-wrap"><table class="report-table"><thead><tr><th>#</th><th>Date / Time</th><th>Product</th><th>Barcode</th><th>Action</th><th>Quantity</th><th>Before</th><th>After</th><th>User</th></tr></thead><tbody>';rows.forEach((h,i)=>{html+='<tr><td>'+(i+1)+'</td><td>'+escapeHTML(h.created_at?new Date(h.created_at).toLocaleString():"-")+'</td><td>'+escapeHTML(h.product_name||"-")+'</td><td>'+escapeHTML(h.barcode||"-")+'</td><td>'+escapeHTML(h.action||"-")+'</td><td>'+Number(h.quantity||0)+'</td><td>'+Number(h.stock_before||0)+'</td><td>'+Number(h.stock_after||0)+'</td><td>'+escapeHTML(h.user_email||"-")+'</td></tr>';});html+='</tbody></table></div>';document.getElementById("reportResult").innerHTML=html;}
 
-function printReport(){const report=document.getElementById("reportResult").innerHTML,summary=document.getElementById("reportSummary").innerHTML;if(!report||report.includes("Generate a report"))return alert("Please generate a report first.");const w=window.open("","_blank");if(!w)return alert("⚠️ Please allow pop-ups in Chrome to print the report.");w.document.write('<html><head><title>Can Goods Inventory Report</title><style>body{font-family:Arial;padding:20px}h1{color:#176b3a;text-align:center}.summary{margin-bottom:15px;padding:12px;border:1px solid #ddd}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #999;padding:6px;text-align:left}th{background:#176b3a;color:white}</style></head><body><h1>🥫 Can Goods Inventory</h1><div class="summary">'+summary+'</div>'+report+'</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),500);}
-function csvEscape(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
-function exportReportCSV(){const type=document.getElementById("reportType").value,search=getReportSearch(),from=document.getElementById("reportFromDate").value,to=document.getElementById("reportToDate").value;let csv="";if(type==="inventory"){let rows=productsData.filter(p=>!search||[p.product_name,p.barcode,p.brand,p.category].some(v=>String(v||"").toLowerCase().includes(search)));if(!rows.length)return alert("No inventory records to export.");csv="Product,Barcode,Brand,Category,Unit,Stock,Minimum,Price,Status\n";rows.forEach(p=>csv+=[p.product_name,p.barcode,p.brand,p.category,p.unit,Number(p.stock||0),Number(p.minimum_stock||0),Number(p.price||0).toFixed(2),getStatus(p).text].map(csvEscape).join(",")+"\n");}else{let rows=historyData.filter(h=>isDateInRange(h.created_at,from,to)&&(!search||[h.product_name,h.barcode,h.user_email,h.action].some(v=>String(v||"").toLowerCase().includes(search))));if(!rows.length)return alert("No stock movement records to export.");csv="Date,Product,Barcode,Action,Quantity,Stock Before,Stock After,User\n";rows.forEach(h=>csv+=[h.created_at?new Date(h.created_at).toLocaleString():"",h.product_name,h.barcode,h.action,Number(h.quantity||0),Number(h.stock_before||0),Number(h.stock_after||0),h.user_email].map(csvEscape).join(",")+"\n");}const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a"),d=new Date().toISOString().substring(0,10);a.href=url;a.download=(type==="inventory"?"inventory-report-":"stock-movement-report-")+d+".csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
-
+function printReport(){const report=document.getElementById("reportResult").innerHTML,summary=document.getElementById("reportSummary").innerHTML;if(!report||report.includes("Preparing report"))return alert("Please wait for the report to load.");const w=window.open("","_blank");if(!w)return alert("⚠️ Please allow pop-ups in Chrome to print the report.");w.document.write('<html><head><title>Can Goods Inventory Report</title><style>body{font-family:Arial;padding:20px}h1{color:#176b3a;text-align:center}.summary{margin-bottom:15px;padding:12px;border:1px solid #ddd}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #999;padding:6px;text-align:left}th{background:#176b3a;color:white}.print-actions{display:flex;gap:8px;margin-bottom:18px}.print-actions button{padding:9px 16px;background:#176b3a;color:white;border:0;border-radius:6px;cursor:pointer}@media print{.print-actions{display:none}}</style></head><body><div class="print-actions"><button onclick="if(window.opener){window.opener.focus();window.close()}else{window.history.back()}">← BACK</button><button onclick="window.print()">🖨️ PRINT</button></div><h1>🥫 Can Goods Inventory</h1><div class="summary">'+summary+'</div>'+report+'</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),500);}
 async function saveUserRole(){if(currentRole!=="ADMIN")return alert("ADMIN only.");const uid=document.getElementById("roleUserId").value.trim(),email=document.getElementById("roleUserEmail").value.trim(),role=document.getElementById("roleUserRole").value,msg=document.getElementById("roleMessage");if(!uid||!email)return msg.innerHTML='<span class="error">⚠️ Enter User UID and email.</span>';const {data,error}=await supabaseClient.rpc("admin_set_user_role",{p_user_id:uid,p_email:email,p_role:role});if(error){msg.innerHTML='<span class="error">❌ '+escapeHTML(error.message)+'</span>';return;}msg.innerHTML='<span class="success">✅ '+escapeHTML(data||"Role updated.")+'</span>';await loadRoleList();}
 async function loadRoleList(){if(currentRole!=="ADMIN")return;const list=document.getElementById("roleList");const {data,error}=await supabaseClient.from("user_roles").select("user_id,email,role,created_at").order("created_at",{ascending:true});if(error){list.innerHTML='<div class="error">❌ '+escapeHTML(error.message)+'</div>';return;}list.innerHTML="<strong>👥 Assigned Roles</strong>";(data||[]).forEach(r=>{const d=document.createElement("div");d.style.cssText="border:1px solid #ddd;border-radius:8px;padding:10px;margin-top:8px;font-size:13px";d.innerHTML='<strong>'+escapeHTML(r.email||"-")+'</strong><br>'+escapeHTML(r.role)+'<br><small>'+escapeHTML(r.user_id)+'</small>';list.appendChild(d);});}
 
